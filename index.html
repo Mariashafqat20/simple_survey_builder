@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Survey Builder Pro</title>
+  <meta name="description" content="Professional Survey Builder with role-based dashboards" />
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur shadow-sm">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div id="logo" class="h-10 w-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-lg shadow-lg">SB</div>
+            <div>
+              <span class="font-bold text-lg">SurveyBuilder</span>
+              <span id="roleIndicator" class="ml-2 text-xs px-2 py-0.5 rounded-full bg-slate-100 hidden"></span>
+            </div>
+          </div>
+          <button id="mobileMenuBtn" class="sm:hidden p-2 rounded-md hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <div class="hidden sm:flex items-center gap-3" id="mainNav"></div>
+          <div class="hidden sm:flex items-center gap-3" id="authArea">
+            <div id="whoami" class="text-sm text-slate-600 font-medium"></div>
+            <button id="logoutBtn" class="hidden px-4 py-2 rounded-lg text-sm bg-slate-900 text-white hover:bg-slate-800 transition">Logout</button>
+            <button id="loginBtn" class="px-4 py-2 rounded-lg text-sm bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-md">Login</button>
+          </div>
+        </div>
+        <div id="mobileNav" class="sm:hidden hidden pb-3"></div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Auth Section -->
+      <section id="authSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="order-2 lg:order-1 animate-fadeIn">
+            <div class="rounded-3xl p-8 md:p-10 gradient-admin text-white shadow-2xl">
+              <h1 class="text-4xl font-bold mb-4">Survey Builder Pro</h1>
+              <p class="text-lg text-indigo-50 mb-6">Create powerful surveys, collect responses, and analyze data with our professional survey platform.</p>
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div class="flex items-start gap-3">
+                  <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <div><p class="font-semibold">Admin Dashboard</p><p class="text-sm text-indigo-100">Full control & analytics</p></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <div><p class="font-semibold">User Dashboard</p><p class="text-sm text-indigo-100">Take surveys & track history</p></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <div><p class="font-semibold">Real-time Analytics</p><p class="text-sm text-indigo-100">Visual charts & insights</p></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <div><p class="font-semibold">Multiple Question Types</p><p class="text-sm text-indigo-100">Text, choice, rating & more</p></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button id="quickAdminLogin" class="px-5 py-2.5 rounded-lg bg-white text-indigo-700 font-semibold hover:bg-indigo-50 transition shadow-md">Demo Admin Login</button>
+                <button id="quickUserLogin" class="px-5 py-2.5 rounded-lg bg-black/20 text-white border-2 border-white/30 font-semibold hover:bg-black/30 transition">Demo User Login</button>
+              </div>
+            </div>
+          </div>
+          <div class="order-1 lg:order-2 animate-fadeIn">
+            <div class="glass rounded-3xl shadow-2xl p-8 border border-white/40">
+              <div class="flex gap-2 mb-6">
+                <button id="tabLogin" class="tab-btn flex-1 px-4 py-2.5 rounded-lg bg-slate-900 text-white font-medium transition">Login</button>
+                <button id="tabRegister" class="tab-btn flex-1 px-4 py-2.5 rounded-lg hover:bg-slate-100 font-medium transition">Register</button>
+              </div>
+              <form id="loginForm" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Email Address</label>
+                  <input id="loginEmail" type="email" required class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" placeholder="you@example.com" />
+                  <p class="form-error text-sm text-rose-600 hidden mt-1">Valid email required.</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Password</label>
+                  <input id="loginPassword" type="password" required minlength="6" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" placeholder="••••••" />
+                  <p class="form-error text-sm text-rose-600 hidden mt-1">Min 6 characters.</p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition shadow-md">Sign In</button>
+                <p class="text-xs text-slate-500 text-center">Demo: admin@demo.test / admin123</p>
+              </form>
+              <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Full Name</label>
+                  <input id="regName" type="text" required minlength="2" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" placeholder="Jane Doe" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Email</label>
+                  <input id="regEmail" type="email" required class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" placeholder="jane@example.com" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Password</label>
+                  <input id="regPassword" type="password" required minlength="6" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" placeholder="Min 6 characters" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Role</label>
+                  <select id="regRole" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition">
+                    <option value="user">User (Take Surveys)</option>
+                    <option value="admin">Admin (Create & Manage)</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition shadow-md">Create Account</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="adminDashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+          <h2 class="text-3xl font-bold mb-2">Admin Dashboard</h2>
+          <p class="text-slate-600">Manage surveys, questions, users, and analyze responses</p>
+        </div>
+        <div id="adminContent"></div>
+      </section>
+
+      <!-- User Dashboard -->
+      <section id="userDashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+          <h2 class="text-3xl font-bold mb-2">User Dashboard</h2>
+          <p class="text-slate-600">Take surveys and view your submission history</p>
+        </div>
+        <div id="userContent"></div>
+      </section>
+
+      <!-- Survey Take View -->
+      <section id="takeSection" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <button id="backBtn" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border-2 hover:bg-slate-50 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          Back to Dashboard
+        </button>
+        <div id="takeSurveyCard"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm text-slate-500 text-center">
+        <p>&copy; <span id="year"></span> SurveyBuilder Pro - Professional Survey Management System</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center p-4 z-50">
+    <div class="modal-backdrop absolute inset-0"></div>
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl animate-fadeIn">
+      <div class="flex items-center justify-between px-6 py-4 border-b bg-gradient-to-r from-indigo-50 to-violet-50">
+        <h3 id="modalTitle" class="text-xl font-bold"></h3>
+        <button id="modalClose" class="p-2 rounded-lg hover:bg-white/50 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6"></div>
+      <div id="modalFooter" class="px-6 py-4 border-t bg-slate-50 flex items-center justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden z-50">
+    <div class="rounded-xl bg-slate-900 text-white px-6 py-3 text-sm shadow-2xl animate-fadeIn"></div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
